@@ -10,6 +10,18 @@ function dataDir(explicit) {
   return path.join(os.homedir(), '.meetrec');
 }
 
+function recordingsDir(dir) {
+  const root = dataDir(dir);
+  const configured = (readConfig(root).dataDir || '').trim();
+  return path.join(configured || root, 'recordings');
+}
+
+function ensureRecordingsDir(dir) {
+  const target = recordingsDir(dir);
+  fs.mkdirSync(target, { recursive: true });
+  return target;
+}
+
 function readEnv(dir) {
   const file = path.join(dir, '.env');
   const out = {};
@@ -148,6 +160,8 @@ module.exports = {
   DEFAULT_BASE_URL,
   DEFAULT_MODEL,
   dataDir,
+  ensureRecordingsDir,
+  recordingsDir,
   readConfig,
   save,
   summaryKey,

@@ -19,10 +19,9 @@ function setFile(file) {
 }
 
 function applyStatus(status) {
-  document.getElementById('hf').placeholder = '••••••••••••';
-  document.getElementById('api').placeholder = '••••••••••••';
-  document.getElementById('hf-state').textContent = 'Hugging Face token: ' + status.hf;
-  document.getElementById('api-state').textContent = 'OpenAI-compatible API key: ' + status.apiKey;
+  const dots = '••••••••••••';
+  document.getElementById('hf').placeholder = status.hf === 'задан' ? dots : '';
+  document.getElementById('api').placeholder = status.apiKey === 'задан' ? dots : '';
   document.getElementById('model').value = status.model;
   document.getElementById('base').value = status.baseURL;
 }
@@ -78,6 +77,10 @@ run.addEventListener('click', async () => {
 
 finder.addEventListener('click', () => {
   window.meetrec.openFinder();
+});
+
+document.getElementById('transcripts').addEventListener('click', () => {
+  window.meetrec.openTranscripts();
 });
 
 syncRun();

@@ -86,13 +86,15 @@ function registerIpc() {
     if (!dir) return '';
     return shell.openPath(dir);
   });
+  ipcMain.handle('transcripts:open', () => shell.openPath(settings.ensureRecordingsDir()));
   ipcMain.handle('run:start', (event, file) => startRun(event.sender, file));
 }
 
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 760,
-    height: 540,
+    height: 680,
+    minHeight: 680,
     backgroundColor: '#0b1220',
     title: 'MeetRec',
     webPreferences: {

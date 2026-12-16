@@ -102,7 +102,7 @@ main {
   white-space: pre-wrap;
 }
 
-#finder { align-self: flex-start; }
+.actions { display: flex; gap: 8px; align-self: flex-start; }
 
 .settings {
   position: fixed;
@@ -139,11 +139,5 @@ input {
 }
 
 input::placeholder { color: var(--muted); opacity: 1; }
-
-.hint, #hf-state, #api-state {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
 
 .row { display: flex; gap: 8px; margin-top: 12px; }

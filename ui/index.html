@@ -15,24 +15,24 @@
       <p id="file-name">Перетащите запись сюда</p>
       <button id="browse" type="button">Обзор</button>
     </section>
-    <button id="run" type="button" disabled>Transcribe &amp; diarize</button>
+    <button id="run" type="button" disabled>Расшифровать встречу</button>
     <pre id="log" class="log"></pre>
-    <button id="finder" type="button" hidden>Open in Finder</button>
+    <div class="actions">
+      <button id="transcripts" type="button">Открыть расшифровки встреч</button>
+      <button id="finder" type="button" hidden>Open in Finder</button>
+    </div>
   </main>
   <section id="settings" class="settings" hidden>
     <form id="settings-form">
       <h2>Настройки</h2>
       <label for="hf">Hugging Face token</label>
-      <input id="hf" type="password" autocomplete="off" placeholder="••••••••••••" />
-      <p id="hf-state"></p>
+      <input id="hf" type="password" autocomplete="off" />
       <label for="api">OpenAI-compatible API key</label>
-      <input id="api" type="password" autocomplete="off" placeholder="••••••••••••" />
-      <p id="api-state"></p>
+      <input id="api" type="password" autocomplete="off" />
       <label for="model">Model</label>
       <input id="model" type="text" autocomplete="off" placeholder="deepseek-chat" />
       <label for="base">Base URL</label>
       <input id="base" type="text" autocomplete="off" placeholder="https://api.deepseek.com" />
-      <p class="hint">Hugging Face нужен диаризации. Ключ summary уходит в совместимый /chat/completions. По умолчанию DeepSeek.</p>
       <div class="row">
         <button id="save" type="submit">Сохранить</button>
         <button id="close-settings" type="button">Закрыть</button>

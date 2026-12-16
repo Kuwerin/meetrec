@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('meetrec', {
   browse: () => ipcRenderer.invoke('dialog:browse'),
   start: (file) => ipcRenderer.invoke('run:start', file),
   openFinder: () => ipcRenderer.invoke('finder:open'),
+  openTranscripts: () => ipcRenderer.invoke('transcripts:open'),
   onFile: (cb) => ipcRenderer.on('file-selected', (_event, file) => cb(file)),
   onLog: (cb) => ipcRenderer.on('log', (_event, lines) => cb(lines)),
   onRunState: (cb) => ipcRenderer.on('run-state', (_event, state) => cb(state)),

@@ -6,6 +6,24 @@ const test = require('node:test');
 
 const settings = require('./settings');
 
+test('recordings dir follows data_dir and save keeps it', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'meetrec-recordings-'));
+  assert.equal(settings.recordingsDir(dir), path.join(dir, 'recordings'));
+
+  const custom = path.join(dir, 'custom-data');
+  fs.writeFileSync(path.join(dir, 'config.yaml'), `data_dir: ${custom}\ndeepseek:\n  model: deepseek-chat\n  base_url: https://api.deepseek.com\n`);
+  assert.equal(settings.recordingsDir(dir), path.join(custom, 'recordings'));
+
+  settings.save(dir, { apiKey: '', hfToken: '', model: 'other-model', baseURL: 'https://example.test' });
+  assert.match(fs.readFileSync(path.join(dir, 'config.yaml'), 'utf8'), new RegExp(`data_dir: ${custom}`));
+  assert.equal(settings.recordingsDir(dir), path.join(custom, 'recordings'));
+
+  const created = settings.ensureRecordingsDir(dir);
+  assert.equal(created, path.join(custom, 'recordings'));
+  assert.equal(fs.statSync(created).isDirectory(), true);
+  assert.equal(fs.existsSync(path.join(dir, 'recordings')), false);
+});
+
 test('save keeps secrets out of the view and preserves an empty update', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'meetrec-settings-'));
   const emptyEnv = { DEEPSEEK_API_KEY: '', HF_TOKEN: '' };

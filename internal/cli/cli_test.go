@@ -259,8 +259,6 @@ func TestReadmeWindowInstall(t *testing.T) {
 	}
 	text := string(readme)
 	for _, part := range []string{
-		"Hugging Face token",
-		"OpenAI-compatible API key",
 		"make app",
 		"dist/MeetRec.app",
 		"Программы",

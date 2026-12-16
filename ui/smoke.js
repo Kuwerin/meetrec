@@ -13,6 +13,7 @@ ipcMain.handle('settings:save', () => status);
 ipcMain.handle('dialog:browse', () => '');
 ipcMain.handle('run:start', () => ({ ok: false }));
 ipcMain.handle('finder:open', () => '');
+ipcMain.handle('transcripts:open', () => '');
 ipcMain.on('file-dropped', () => {});
 
 function fail(message) {
@@ -23,6 +24,8 @@ function fail(message) {
 app.whenReady().then(async () => {
   const win = new BrowserWindow({
     show: false,
+    width: 760,
+    height: 680,
     backgroundColor: '#0b1220',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -45,6 +48,8 @@ app.whenReady().then(async () => {
     label: document.getElementById('run').textContent,
     gear: document.getElementById('gear') !== null,
     finderHidden: document.getElementById('finder').hidden,
+    transcripts: document.getElementById('transcripts').textContent,
+    transcriptsHidden: document.getElementById('transcripts').hidden,
     drop: document.getElementById('drop') !== null
   })`);
   const opened = await win.webContents.executeJavaScript(`(async () => {
@@ -58,6 +63,8 @@ app.whenReady().then(async () => {
       api: document.getElementById('api').placeholder,
       model: document.getElementById('model').placeholder,
       base: document.getElementById('base').placeholder,
+      formBottom: document.getElementById('settings-form').getBoundingClientRect().bottom,
+      innerHeight: window.innerHeight,
     };
   })()`);
   win.webContents.send('file-selected', '/tmp/demo.mp4');
@@ -68,13 +75,17 @@ app.whenReady().then(async () => {
   const bg = String(before.bg).replace(/\s/g, '');
   const ok = bg === 'rgb(11,18,32)'
     && before.disabled === true
-    && before.label === 'Transcribe & diarize'
+    && before.label === 'Расшифровать встречу'
     && before.gear
     && before.finderHidden
+    && before.transcripts === 'Открыть расшифровки встреч'
+    && before.transcriptsHidden === false
     && before.drop
     && opened.hidden === false
     && opened.text.includes('Hugging Face token')
     && opened.text.includes('OpenAI-compatible API key')
+    && !opened.text.includes('задан')
+    && !opened.text.includes('диаризации')
     && opened.hf === '••••••••••••'
     && opened.api === '••••••••••••'
     && opened.model === 'deepseek-chat'
@@ -82,8 +93,10 @@ app.whenReady().then(async () => {
     && after.disabled === false
     && after.name.includes('/tmp/demo.mp4');
   const linesOk = Math.abs(logFit - 10) < 0.15;
-  console.log(JSON.stringify({ before, opened: { hidden: opened.hidden }, after, logFit, ok: ok && linesOk }));
+  const formOk = opened.formBottom <= opened.innerHeight;
+  console.log(JSON.stringify({ before, opened: { hidden: opened.hidden, formBottom: opened.formBottom, innerHeight: opened.innerHeight }, after, logFit, ok: ok && linesOk && formOk }));
   if (!linesOk) fail('в журнале не 10 строк: ' + logFit);
+  if (!formOk) fail('карточка настроек ниже окна: ' + opened.formBottom + ' > ' + opened.innerHeight);
   if (!ok) fail('окно не совпало с проверкой');
   app.exit(0);
 }).catch((err) => fail(err && err.stack ? err.stack : err));

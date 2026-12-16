@@ -25,7 +25,7 @@
 - **THEN** summary идёт в `https://api.deepseek.com` с моделью `deepseek-chat`
 
 ### Requirement: File is chosen by drop or browse
-Пользователь SHALL выбрать один файл перетаскиванием или кнопкой обзора. Кнопка «Transcribe & diarize» MUST быть недоступна, пока файл не выбран.
+Пользователь SHALL выбрать один файл перетаскиванием или кнопкой обзора. Кнопка «Расшифровать встречу» MUST быть недоступна, пока файл не выбран.
 
 #### Scenario: File is dropped
 - **WHEN** пользователь перетаскивает один файл в зону
@@ -33,17 +33,17 @@
 
 #### Scenario: No file yet
 - **WHEN** файл ещё не выбран
-- **THEN** кнопку «Transcribe & diarize» нажать нельзя
+- **THEN** кнопку «Расшифровать встречу» нажать нельзя
 
 ### Requirement: One action transcribes and diarizes
-Кнопка «Transcribe & diarize» SHALL запустить `meetrec process` для выбранного файла. Если ключ summary задан, прогон включает summary. Если ключа нет, прогон SHALL идти с `--no-summary`, а журнал SHALL сообщить, что summary пропущен. Отдельной кнопки только для транскрибации нет.
+Кнопка «Расшифровать встречу» SHALL запустить `meetrec process` для выбранного файла. Если ключ summary задан, прогон включает summary. Если ключа нет, прогон SHALL идти с `--no-summary`, а журнал SHALL сообщить, что summary пропущен. Отдельной кнопки только для транскрибации нет.
 
 #### Scenario: Summary key is set
-- **WHEN** пользователь нажимает «Transcribe & diarize» и ключ summary задан
+- **WHEN** пользователь нажимает «Расшифровать встречу» и ключ summary задан
 - **THEN** запускается process без `--no-summary`
 
 #### Scenario: Summary key is missing
-- **WHEN** пользователь нажимает «Transcribe & diarize» и ключ summary пуст
+- **WHEN** пользователь нажимает «Расшифровать встречу» и ключ summary пуст
 - **THEN** запускается process с `--no-summary`, и в журнале есть сообщение, что summary пропущен
 
 ### Requirement: Log shows time and stage duration
