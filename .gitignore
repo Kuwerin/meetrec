@@ -14,7 +14,7 @@ testdata/recording.path
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-poc/fixtures/
+/poc/
 
 /bin/
 /dist/
