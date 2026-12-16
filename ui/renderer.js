@@ -19,8 +19,8 @@ function setFile(file) {
 }
 
 function applyStatus(status) {
-  document.getElementById('hf').placeholder = '•';
-  document.getElementById('api').placeholder = '•';
+  document.getElementById('hf').placeholder = '••••••••••••';
+  document.getElementById('api').placeholder = '••••••••••••';
   document.getElementById('hf-state').textContent = 'Hugging Face token: ' + status.hf;
   document.getElementById('api-state').textContent = 'OpenAI-compatible API key: ' + status.apiKey;
   document.getElementById('model').value = status.model;

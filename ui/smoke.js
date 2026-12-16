@@ -75,8 +75,8 @@ app.whenReady().then(async () => {
     && opened.hidden === false
     && opened.text.includes('Hugging Face token')
     && opened.text.includes('OpenAI-compatible API key')
-    && opened.hf === '•'
-    && opened.api === '•'
+    && opened.hf === '••••••••••••'
+    && opened.api === '••••••••••••'
     && opened.model === 'deepseek-chat'
     && opened.base === 'https://api.deepseek.com'
     && after.disabled === false
