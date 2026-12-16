@@ -1,0 +1,49 @@
+{
+  "name": "meetrec",
+  "productName": "MeetRec",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "smoke": "electron smoke.js"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "local.meetrec.app",
+    "productName": "MeetRec",
+    "asar": true,
+    "directories": {
+      "output": "../dist/build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "env.js",
+      "log.js",
+      "run.js",
+      "settings.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../bin/meetrec",
+        "to": "meetrec"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}
