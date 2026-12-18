@@ -25,7 +25,7 @@ func TestSummarizeSendsConfiguredModel(t *testing.T) {
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"model": "deepseek-flash",
 			"choices": []any{map[string]any{"message": map[string]string{
-				"content": `{"summary":"Кратко","decisions":[],"agreements":[],"open_questions":[],"tasks":["бака"],"me_tasks":[]}`,
+				"content": `{"summary":"Кратко","speakers":["SPEAKER_01 — имя не слышно"],"decisions":[],"agreements":[],"open_questions":[],"tasks":["бака"],"me_tasks":[]}`,
 			}}},
 		})
 	}))
@@ -41,6 +41,9 @@ func TestSummarizeSendsConfiguredModel(t *testing.T) {
 	if !strings.Contains(prompt, "Не заменяй") || !strings.Contains(prompt, "текущего действия") {
 		t.Fatal("промпт без ограничений терминов и задач")
 	}
+	if !strings.Contains(prompt, "следующая реплика другой метки") || !strings.Contains(prompt, "Не выдумывай имена") {
+		t.Fatal("промпт не требует ответа следующей репликой")
+	}
 	dir := t.TempDir()
 	if err := Write(dir, doc); err != nil {
 		t.Fatal(err)
@@ -49,7 +52,7 @@ func TestSummarizeSendsConfiguredModel(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(md), "Кратко") || !strings.Contains(string(md), "## Задачи ME") {
+	if !strings.Contains(string(md), "Кратко") || !strings.Contains(string(md), "## Задачи ME") || !strings.Contains(string(md), "SPEAKER_01 — имя не слышно") {
 		t.Fatalf("summary.md: %s", md)
 	}
 	if _, err := os.Stat(filepath.Join(dir, "summary.json")); !os.IsNotExist(err) {
