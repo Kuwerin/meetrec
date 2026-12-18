@@ -45,7 +45,7 @@ func RealDeps() Deps {
 		Root:     root,
 		LookPath: exec.LookPath,
 		MLCheck: func(ctx context.Context) error {
-			cmd := proc.Command(ctx, "uv", "run", "--project", filepath.Join(root, "poc"), "python", "-c", "import mlx_whisper, pyannote.audio")
+			cmd := proc.Command(ctx, "uv", "run", "--project", filepath.Join(root, "ml"), "python", "-c", "import mlx_whisper, pyannote.audio")
 			cmd.Stdout = io.Discard
 			cmd.Stderr = io.Discard
 			return cmd.Run()
@@ -284,7 +284,7 @@ func findRoot(start string) string {
 func walkForRoot(start string) string {
 	dir := start
 	for {
-		if _, err := os.Stat(filepath.Join(dir, "poc", "pyproject.toml")); err == nil {
+		if _, err := os.Stat(filepath.Join(dir, "ml", "pyproject.toml")); err == nil {
 			return dir
 		}
 		parent := filepath.Dir(dir)

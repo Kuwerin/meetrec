@@ -12,4 +12,6 @@ app:
 	mv "$$src" dist/MeetRec.app; \
 	test -x bin/meetrec; \
 	test -d dist/MeetRec.app; \
-	test -x dist/MeetRec.app/Contents/Resources/meetrec
+	test -x dist/MeetRec.app/Contents/Resources/meetrec; \
+	test -f dist/MeetRec.app/Contents/Resources/ml/pyproject.toml; \
+	test -f dist/MeetRec.app/Contents/Resources/ml/transcribe_probe.py

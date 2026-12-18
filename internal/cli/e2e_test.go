@@ -16,7 +16,7 @@ func TestFixturesMergeAndMockSummary(t *testing.T) {
 	root := repoRoot(t)
 	dest := t.TempDir()
 	for _, name := range []string{"transcription.json", "diarization_mps.json", "tracks.json"} {
-		raw, err := os.ReadFile(filepath.Join(root, "poc", "fixtures", name))
+		raw, err := os.ReadFile(filepath.Join(root, "testdata", "merge", name))
 		if err != nil {
 			t.Fatal(err)
 		}

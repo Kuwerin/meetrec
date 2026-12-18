@@ -1,0 +1,28 @@
+{
+  "source": "recording.mp4",
+  "source_copied": false,
+  "tracks": {
+    "Microphone": {
+      "name": "Microphone",
+      "stream_index": 2,
+      "audio_index": 1,
+      "codec_name": "aac",
+      "channels": 2,
+      "sample_rate": "48000",
+      "duration": "42.154000",
+      "start_time": "0.000000",
+      "wav": "microphone.wav"
+    },
+    "Desktop": {
+      "name": "Desktop",
+      "stream_index": 3,
+      "audio_index": 2,
+      "codec_name": "aac",
+      "channels": 2,
+      "sample_rate": "48000",
+      "duration": "42.154000",
+      "start_time": "0.000000",
+      "wav": "desktop.wav"
+    }
+  }
+}

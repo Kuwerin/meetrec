@@ -36,6 +36,16 @@
       {
         "from": "../bin/meetrec",
         "to": "meetrec"
+      },
+      {
+        "from": "../ml",
+        "to": "ml",
+        "filter": [
+          "**/*",
+          "!**/.venv/**",
+          "!**/__pycache__/**",
+          "!**/.pytest_cache/**"
+        ]
       }
     ],
     "mac": {

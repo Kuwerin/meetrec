@@ -12,7 +12,7 @@ import (
 	"meetrec/internal/proc"
 )
 
-// Runner calls the PoC Python scripts. Command, when set, replaces the
+// Runner calls the Python scripts in ml/. Command, when set, replaces the
 // process start so tests can substitute a stub.
 type Runner struct {
 	Root    string
@@ -42,8 +42,8 @@ func (r Runner) Merge(ctx context.Context, fixtures string) error {
 
 func (r Runner) scriptArgs(script string, extra ...string) []string {
 	args := []string{
-		"uv", "run", "--project", filepath.Join(r.Root, "poc"),
-		"python", filepath.Join(r.Root, "poc", script),
+		"uv", "run", "--project", filepath.Join(r.Root, "ml"),
+		"python", filepath.Join(r.Root, "ml", script),
 	}
 	return append(args, extra...)
 }

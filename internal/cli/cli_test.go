@@ -233,10 +233,10 @@ func TestReadmeTrackModes(t *testing.T) {
 
 func TestFindRootFromNestedAppDir(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "poc"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, "ml"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(root, "poc", "pyproject.toml"), []byte("[project]\nname = \"x\"\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, "ml", "pyproject.toml"), []byte("[project]\nname = \"x\"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	nested := filepath.Join(root, "dist", "MeetRec.app", "Contents", "Resources")
@@ -348,7 +348,7 @@ func repoRoot(t *testing.T) string {
 		t.Fatal(err)
 	}
 	for {
-		if _, err := os.Stat(filepath.Join(dir, "poc", "pyproject.toml")); err == nil {
+		if _, err := os.Stat(filepath.Join(dir, "ml", "pyproject.toml")); err == nil {
 			return dir
 		}
 		parent := filepath.Dir(dir)
